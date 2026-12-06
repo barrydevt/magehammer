@@ -1,0 +1,17 @@
+<?xml version="1.0"?>
+<config xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+        xsi:noNamespaceSchemaLocation="urn:magento:framework:ObjectManager/etc/config.xsd">
+    <type name="Magento\Framework\Console\CommandListInterface">
+        <arguments>
+            <argument name="commands" xsi:type="array">
+                <item name="hammer_sales_order_mark_refunded" xsi:type="object">Barrydevt\MageHammer\Console\Command\SalesOrder\MarkRefunded</item>
+            </argument>
+        </arguments>
+    </type>
+    <type name="Barrydevt\MageHammer\Console\Command\SalesOrder\MarkRefunded">
+        <arguments>
+            <argument name="orderLocator" xsi:type="object">Barrydevt\MageHammer\Model\SalesOrder\MarkRefunded\OrderLocator\Proxy</argument>
+            <argument name="applier" xsi:type="object">Barrydevt\MageHammer\Model\SalesOrder\MarkRefunded\RefundApplier\Proxy</argument>
+        </arguments>
+    </type>
+</config>
